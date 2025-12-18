@@ -1,0 +1,113 @@
+{
+  "lStorage": [
+    {
+      "name": "panicURL",
+      "value": "https://harmonytx.schoology.com/home"
+    },
+    {
+      "name": "autoCloak",
+      "value": "true"
+    },
+    {
+      "name": "customCursor",
+      "value": "true"
+    },
+    {
+      "name": "bare-mux-path",
+      "value": "/mux/worker.js"
+    },
+    {
+      "name": "activeTheme",
+      "value": "theme-glsl"
+    },
+    {
+      "name": "fragmentShader",
+      "value": "#ifdef GL_ES\nprecision highp float;\n#endif\nuniform float time;uniform vec2 mouse;uniform vec2 resolution;const float fog_density=1.09;vec2 rand22(in vec2 p){return fract(vec2(sin(p.x*591.32+p.y*254.077),cos(p.x*391.32+p.y*49.077)));}float rand12(vec2 p){return fract(sin(dot(p.xy,vec2(12.9898,78.233)))*43758.5357);}vec2 rand21(float p){return fract(vec2(sin(p*4.),cos(p*391.32)));}vec3 voronoi(in vec2 x){vec2 n=floor(x);vec2 f=fract(x);vec2 mg;vec2 mr;float md=.9,md2=8.;for(int j=-1;j<=1;j++){for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=rand22(n+g);vec2 r=g+o-f;float d=max(abs(r.x),abs(r.y));if(d<md){md2=md;md=d;mr=r;mg=g;}else if(d<md2){md2=d;}}}return vec3(n+mg,md2-md);}\n#define A2V(a) vec2(sin((a) * 6.28318531 / 100.), cos((a) * 6.28318531 / 100.))\nvec2 rotate(vec2 p,float a){return vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));}vec3 intersect(in vec3 o,in vec3 d,vec3 c,vec3 u,vec3 v){vec3 q=o-c;return vec3(dot(cross(u,v),q),dot(cross(q,u),d),dot(cross(v,q),d))/dot(cross(v,u),d);}void main(void){vec2 uv=gl_FragCoord.xy/resolution.xy;uv=uv*2.-1.;uv.x*=resolution.x/resolution.y;vec3 ro=vec3(10,10.,time*.0);ro.y=.0;vec3 ta=vec3(80.,152.,5.);vec3 ww=normalize(ro-ta);vec3 uu=normalize(cross(ww,normalize(vec3(.0,10,.0))));vec3 vv=normalize(cross(uu,ww));vec3 rd=normalize(uv.x*uu+uv.y*vv+1.*ww);vec3 its;float v,g;vec3 inten=vec3(.0);for(int i=7;i<10;i++){float layer=float(i);its=intersect(ro,rd,vec3(.0,-5.-layer*5.,.0),vec3(1.,.0,.0),vec3(.0,.0,1.));if(its.x>.0){vec3 vo=voronoi((its.yz+time*2.)*.05+8.*rand21(float(i)));v=exp(-100.*(vo.z-.02));float fx=.0;if(i==16){float crd=.0;float fxi=cos(vo.x*.2+time*1.5);fx=clamp(smoothstep(.9,1.,fxi),.0,.9)*1.*rand12(vo.xy);fx*=exp(-4.*vo.z)*2.;}if(mod(float(i),3.)<1.)inten.r+=v*.1+fx;else if(mod(float(i),3.)<2.)inten.g+=v*.4+fx;else if(mod(float(i),3.)<3.)inten.b+=v*3.9+fx;}}vec3 col=pow(vec3(inten.r,(inten.g*9.9),inten.b),.5*vec3(cos(time*.0)/6.+.33));gl_FragColor=vec4(col,1.);}"
+    },
+    {
+      "name": "focusCloaking",
+      "value": "true"
+    },
+    {
+      "name": "cursorSpeed",
+      "value": "1"
+    },
+    {
+      "name": "sndbxchckiborjforqp2",
+      "value": "{\"expiresAt\":1765569599320,\"isSandboxed\":false}"
+    },
+    {
+      "name": "panicKey",
+      "value": " "
+    }
+  ],
+  "iDB": [
+    {
+      "name": "$scramjet",
+      "stores": [
+        {
+          "name": "config",
+          "data": [
+            {
+              "prefix": "/scramjet/",
+              "globals": {
+                "wrapfn": "$scramjet$wrap",
+                "wrappropertybase": "$scramjet__",
+                "wrappropertyfn": "$scramjet$prop",
+                "cleanrestfn": "$scramjet$clean",
+                "importfn": "$scramjet$import",
+                "rewritefn": "$scramjet$rewrite",
+                "metafn": "$scramjet$meta",
+                "setrealmfn": "$scramjet$setrealm",
+                "pushsourcemapfn": "$scramjet$pushsourcemap",
+                "trysetfn": "$scramjet$tryset",
+                "templocid": "$scramjet$temploc",
+                "tempunusedid": "$scramjet$tempunused"
+              },
+              "files": {
+                "wasm": "/marcs/scramjet.wasm.wasm",
+                "all": "/marcs/scramjet.all.js",
+                "sync": "/marcs/scramjet.sync.js"
+              },
+              "flags": {
+                "serviceworkers": false,
+                "syncxhr": false,
+                "strictRewrites": true,
+                "rewriterLogs": false,
+                "captureErrors": true,
+                "cleanErrors": false,
+                "scramitize": false,
+                "sourcemaps": true,
+                "destructureRewrites": false,
+                "interceptDownloads": false,
+                "allowInvalidJs": true,
+                "allowFailedIntercepts": true
+              },
+              "siteFlags": {},
+              "codec": {
+                "encode": "e=>e?encodeURIComponent(e):e",
+                "decode": "e=>e?decodeURIComponent(e):e"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "data": []
+        },
+        {
+          "name": "publicSuffixList",
+          "data": []
+        },
+        {
+          "name": "redirectTrackers",
+          "data": []
+        },
+        {
+          "name": "referrerPolicies",
+          "data": []
+        }
+      ]
+    }
+  ]
+}
